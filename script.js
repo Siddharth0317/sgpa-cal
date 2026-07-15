@@ -1,48 +1,11 @@
-
-const years=document.getElementById("years");
-for(let y=1;y<=4;y++){
- let c=document.createElement("div");
- c.className="card";
- c.innerHTML=`<h2>Year ${y}</h2>
- <div class='grid'>
- <input id='s${2*y-1}' type='number' step='0.01' min='0' max='10' placeholder='Semester ${2*y-1} SGPA'>
- <input id='s${2*y}' type='number' step='0.01' min='0' max='10' placeholder='Semester ${2*y} SGPA'>
- </div>
- <p>Year ${y} CGPA: <span id='y${y}'>0.00</span></p>`;
- years.appendChild(c);
-}
-function g(id){return parseFloat(document.getElementById(id).value)||0}
-function calc(){
- let yc=[];
- for(let y=1;y<=4;y++){
-   let a=g("s"+(2*y-1)),b=g("s"+(2*y));
-   let avg=(a+b)/2;
-   yc.push(avg);
-   document.getElementById("y"+y).textContent=avg.toFixed(2);
- }
- let overall=yc.reduce((a,b)=>a+b,0)/4;
- document.getElementById("overall").textContent=overall.toFixed(2);
- let per=(overall*7.1+11);
- document.getElementById("percent").textContent=per.toFixed(2)+"%";
- localStorage.data=JSON.stringify([...Array(8)].map((_,i)=>g("s"+(i+1))));
-}
-function load(){
- let d=JSON.parse(localStorage.data||"[]");
- d.forEach((v,i)=>document.getElementById("s"+(i+1)).value=v);
- calc();
-}
-function resetAll(){
- localStorage.clear();
- location.reload();
-}
-function toggleTheme(){document.body.classList.toggle("dark")}
-function needed(){
- let y1=parseFloat(document.getElementById("y1").textContent)||0;
- let y2=parseFloat(document.getElementById("y2").textContent)||0;
- let y3=parseFloat(document.getElementById("y3").textContent)||0;
- let t=parseFloat(document.getElementById("target").value);
- if(isNaN(t))return;
- let req=(t*4)-(y1+y2+y3);
- document.getElementById("need").textContent=req<=10?`Need ${req.toFixed(2)} CGPA in Final Year`:"Target not achievable.";
-}
-load();
+const sem=document.getElementById("semInputs");
+for(let i=1;i<=8;i++){sem.innerHTML+=`<div class="card"><label>Semester ${i}</label><input id=s${i} type=number step=.01 min=0 max=10></div>`;}
+const year=document.getElementById("yearInputs");
+["First","Second","Third","Fourth"].forEach((n,i)=>year.innerHTML+=`<div class="card"><label>${n} Year CGPA</label><input id=y${i+1} type=number step=.01 min=0 max=10></div>`);
+function show(id){document.getElementById("sem").style.display=id=="sem"?"block":"none";document.getElementById("year").style.display=id=="year"?"block":"none";}
+function pct(c){return (c*7.1+11).toFixed(2);}
+function calcSem(){let ys=[];for(let i=1;i<=4;i++){let a=parseFloat(s['s'+(2*i-1)].value)||0,b=parseFloat(s['s'+2*i].value)||0;ys.push((a+b)/2);}let cg=ys.reduce((x,y)=>x+y,0)/4;semCg.textContent=cg.toFixed(2);semPer.textContent=pct(cg)+"%";}
+function calcYear(){let t=0;for(let i=1;i<=4;i++)t+=parseFloat(document.getElementById("y"+i).value)||0;let cg=t/4;yearCg.textContent=cg.toFixed(2);yearPer.textContent=pct(cg)+"%";}
+function need(){let y1=parseFloat(y1El.value)||0;}
+const y1El=document.getElementById("y1"),y2El=document.getElementById("y2"),y3El=document.getElementById("y3");
+function need(){let t=parseFloat(target.value);if(isNaN(t))return;let req=t*4-((parseFloat(y1El.value)||0)+(parseFloat(y2El.value)||0)+(parseFloat(y3El.value)||0));needOut.textContent=req<=10?`Required Final Year CGPA: ${req.toFixed(2)}`:"Target not achievable";}

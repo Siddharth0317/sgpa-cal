@@ -1,37 +1,32 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPPU CGPA Calculator</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="wrap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="container">
 <h1>SPPU CGPA Calculator</h1>
-<div id="years"></div>
-
-<div class="card">
-<h2>Overall</h2>
-<p>Overall CGPA: <span id="overall">0.00</span></p>
-<p>Percentage: <span id="percent">0.00%</span></p>
+<div class="tabs">
+<button onclick="show('sem')">Semester-wise</button>
+<button onclick="show('year')">Year-wise</button>
 </div>
 
-<div class="card">
-<h2>Target Calculator</h2>
-<input id="target" type="number" min="0" max="10" step="0.01" placeholder="Target Overall CGPA">
-<button onclick="needed()">Required Final Year CGPA</button>
-<p id="need"></p>
+<div id="sem">
+<h2>Semester-wise</h2>
+<div id="semInputs"></div>
+<p>Overall CGPA: <span id="semCg">0.00</span></p>
+<p>Percentage: <span id="semPer">0.00%</span></p>
+<button onclick="calcSem()">Calculate</button>
 </div>
 
-<div class="actions">
-<button onclick="calc()">Calculate</button>
-<button onclick="resetAll()">Reset</button>
-<button onclick="window.print()">Save as PDF</button>
-<button onclick="toggleTheme()">Dark/Light</button>
+<div id="year" style="display:none">
+<h2>Year-wise</h2>
+<div id="yearInputs"></div>
+<p>Overall CGPA: <span id="yearCg">0.00</span></p>
+<p>Percentage: <span id="yearPer">0.00%</span></p>
+<h3>Target Calculator</h3>
+<input id="target" type="number" step="0.01" placeholder="Target Overall CGPA">
+<button onclick="need()">Required Final Year CGPA</button>
+<p id="needOut"></p>
+<button onclick="calcYear()">Calculate</button>
 </div>
 </div>
-<script src="script.js"></script>
-</body>
-</html>
+<script src="script.js"></script></body></html>
