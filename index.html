@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPPU CGPA Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>SPPU CGPA Calculator</h1>
+<div id="years"></div>
+
+<div class="card">
+<h2>Overall</h2>
+<p>Overall CGPA: <span id="overall">0.00</span></p>
+<p>Percentage: <span id="percent">0.00%</span></p>
+</div>
+
+<div class="card">
+<h2>Target Calculator</h2>
+<input id="target" type="number" min="0" max="10" step="0.01" placeholder="Target Overall CGPA">
+<button onclick="needed()">Required Final Year CGPA</button>
+<p id="need"></p>
+</div>
+
+<div class="actions">
+<button onclick="calc()">Calculate</button>
+<button onclick="resetAll()">Reset</button>
+<button onclick="window.print()">Save as PDF</button>
+<button onclick="toggleTheme()">Dark/Light</button>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
